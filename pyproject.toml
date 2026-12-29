@@ -22,6 +22,13 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# Dense retrieval and reranking. For a GPU, install torch first from the matching
+# https://download.pytorch.org/whl/cuXXX index; PyPI's Windows wheels are CPU-only.
+neural = [
+    "torch>=2.6,<3",
+    "transformers>=5.0,<6",
+    "safetensors>=0.4.3",
+]
 dev = [
     "pytest>=8,<10",
     "ruff>=0.17,<0.18",

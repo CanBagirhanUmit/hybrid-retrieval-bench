@@ -1,8 +1,8 @@
 """BM25 baseline built on ``bm25s``."""
 
-import hashlib
 import json
 import sys
+import time
 from collections.abc import Sequence
 from pathlib import Path
 from typing import Self
@@ -12,17 +12,17 @@ import numpy as np
 import Stemmer
 
 from retrieval_bench.config import BM25Config
-from retrieval_bench.retrievers.base import Ranking, Retriever, top_k_positions
+from retrieval_bench.retrievers.base import (
+    Ranking,
+    Retriever,
+    check_corpus,
+    corpus_fingerprint,
+    doc_id_ranks,
+    doc_ids_bytes,
+    top_k_positions,
+)
 
 _METADATA = "retriever.json"
-
-
-def corpus_fingerprint(doc_ids: Sequence[str], texts: Sequence[str]) -> str:
-    """Hash of the indexed content, used to detect an index built from other data."""
-    digest = hashlib.sha256()
-    for doc_id, text in zip(doc_ids, texts, strict=True):
-        digest.update(json.dumps([doc_id, text]).encode("ascii"))
-    return digest.hexdigest()
 
 
 class BM25Retriever(Retriever):
@@ -36,6 +36,7 @@ class BM25Retriever(Retriever):
     def __init__(self, config: BM25Config | None = None) -> None:
         self.config = config or BM25Config()
         self.fingerprint: str | None = None
+        self.build_seconds: float | None = None
         self._stemmer = Stemmer.Stemmer(self.config.stemmer) if self.config.stemmer else None
         self._bm25: bm25s.BM25 | None = None
         self._doc_ids: list[str] = []
@@ -52,19 +53,11 @@ class BM25Retriever(Retriever):
 
     def _set_doc_ids(self, doc_ids: list[str]) -> None:
         self._doc_ids = doc_ids
-        self._tie_rank = np.empty(len(doc_ids), dtype=np.int64)
-        self._tie_rank[sorted(range(len(doc_ids)), key=doc_ids.__getitem__)] = np.arange(
-            len(doc_ids)
-        )
+        self._tie_rank = doc_id_ranks(doc_ids)
 
     def index(self, doc_ids: Sequence[str], texts: Sequence[str]) -> None:
-        if len(doc_ids) != len(texts):
-            raise ValueError(f"got {len(doc_ids)} doc_ids but {len(texts)} texts")
-        if any(not isinstance(doc_id, str) for doc_id in doc_ids):
-            raise TypeError("doc_ids must be str")
-        if len(set(doc_ids)) != len(doc_ids):
-            raise ValueError("doc_ids must be unique")
-
+        check_corpus(doc_ids, texts)
+        start = time.perf_counter()
         tokens = self._tokenize(texts)
         # Sorted, because bm25s numbers terms in set order, which changes between processes.
         vocabulary = {term: i for i, term in enumerate(sorted({t for doc in tokens for t in doc}))}
@@ -76,6 +69,7 @@ class BM25Retriever(Retriever):
         bm25.index((token_ids, vocabulary), show_progress=False)
         self._bm25 = bm25
         self._set_doc_ids(list(doc_ids))
+        self.build_seconds = time.perf_counter() - start
         self.fingerprint = corpus_fingerprint(doc_ids, texts)
 
     def _require_index(self) -> bm25s.BM25:
@@ -106,6 +100,7 @@ class BM25Retriever(Retriever):
             "config": self.config.model_dump(),
             "bm25s_version": bm25s.__version__,
             "fingerprint": self.fingerprint,
+            "build_seconds": self.build_seconds,
             "doc_ids": self._doc_ids,
         }
         metadata.write_text(json.dumps(content), encoding="utf-8")
@@ -117,6 +112,7 @@ class BM25Retriever(Retriever):
         retriever._bm25 = bm25s.BM25.load(directory, show_progress=False)
         retriever._set_doc_ids(content["doc_ids"])
         retriever.fingerprint = content["fingerprint"]
+        retriever.build_seconds = content.get("build_seconds")
         return retriever
 
     @staticmethod
@@ -139,5 +135,4 @@ class BM25Retriever(Retriever):
         vocabulary = sys.getsizeof(bm25.vocab_dict) + sum(
             sys.getsizeof(term) + sys.getsizeof(i) for term, i in bm25.vocab_dict.items()
         )
-        doc_ids = sys.getsizeof(self._doc_ids) + sum(map(sys.getsizeof, self._doc_ids))
-        return arrays + vocabulary + doc_ids + self._tie_rank.nbytes
+        return arrays + vocabulary + doc_ids_bytes(self._doc_ids) + self._tie_rank.nbytes

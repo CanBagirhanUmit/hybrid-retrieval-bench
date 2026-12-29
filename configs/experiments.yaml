@@ -1,0 +1,31 @@
+# Dataset revisions are pinned to Hub commit hashes so that a rerun sees the same bytes.
+datasets:
+  scifact:
+    corpus_repo: BeIR/scifact
+    corpus_revision: b3b5335604bf5ee3c4447671af975ea25143d4f5
+    qrels_repo: BeIR/scifact-qrels
+    qrels_revision: 2938d17dc3b09882fdb8c12bbbe2e2dc0e75a029
+  fiqa:
+    corpus_repo: BeIR/fiqa
+    corpus_revision: 979c07a7cb5ccc6ca009792241fa1250b98055dd
+    qrels_repo: BeIR/fiqa-qrels
+    qrels_revision: 252958f2d646e22cab6d0c72dd3f0d5de6d0655a
+
+evaluation:
+  k_values: [10, 50, 100]
+  run_depth: 100
+
+bootstrap:
+  n_resamples: 5000
+  seed: 42
+
+latency:
+  warmup_queries: 50
+
+# k1 and b are the bm25s defaults, stated explicitly. They have not been tuned on any split.
+bm25:
+  method: "lucene"
+  k1: 1.5
+  b: 0.75
+  stopwords: "english"
+  stemmer: "english"

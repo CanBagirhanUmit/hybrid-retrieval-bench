@@ -1,0 +1,16 @@
+# Environments
+.venv/
+
+# Python
+__pycache__/
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Generated data and results (anchored: src/retrieval_bench/data/ is source code)
+/data/
+/artifacts/

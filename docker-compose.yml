@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        # Set to 1 to install CPU-only PyTorch, which the dense and hybrid systems need.
+        INSTALL_NEURAL: ${INSTALL_NEURAL:-0}
+    image: hybrid-retrieval-bench:latest
+    ports:
+      - "8000:8000"
+    environment:
+      # auto serves the mounted dataset, or the built-in demo corpus if there is none.
+      RETRIEVAL_MODE: ${RETRIEVAL_MODE:-auto}
+      RETRIEVAL_DATASET: ${RETRIEVAL_DATASET:-scifact}
+      # Comma-separated. Empty: BM25 and every dense and hybrid system that can be loaded.
+      RETRIEVAL_SYSTEMS: ${RETRIEVAL_SYSTEMS:-}
+    # Uncomment to serve real SciFact or FiQA indexes built with scripts/run_benchmark.py.
+    # volumes:
+    #   - ./data:/app/data:ro
+    #   - ./artifacts:/app/artifacts:ro
+    #   # With INSTALL_NEURAL=1: reuse downloaded models instead of fetching them at startup.
+    #   - ~/.cache/huggingface:/home/appuser/.cache/huggingface:ro

@@ -29,7 +29,7 @@ jobs:
           cache-dependency-path: pyproject.toml
       # The CPU wheel is installed first so that the neural extra does not pull in CUDA.
       - run: pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu
-      - run: pip install -e ".[dev,neural]"
+      - run: pip install -e ".[dev,neural,api]"
       - run: ruff check .
       - run: ruff format --check .
       - run: pytest -q

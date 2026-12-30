@@ -1,0 +1,2050 @@
+{
+  "metric": "ndcg@10",
+  "splits": {
+    "scifact/test": {
+      "bm25_beats_dense": {
+        "selection": "largest NDCG@10 margin, ties by higher lexical overlap, then query_id",
+        "n_eligible": 43,
+        "mean_lexical_overlap": 0.60169,
+        "cases": [
+          {
+            "query_id": "674",
+            "query": "LDL cholesterol has no involvement in the development of cardiovascular disease.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.857143,
+            "closest_relevant_document": {
+              "doc_id": "2095573",
+              "text": "LDL-cholesterol concentrations: a genome-wide association study BACKGROUND LDL cholesterol has a causal role in the development of ...",
+              "matched_terms_document_frequency": {
+                "ldl": 25,
+                "cholesterol": 92,
+                "cardiovascular": 181,
+                "diseas": 1169,
+                "develop": 1288,
+                "has": 1404
+              },
+              "unmatched_terms_document_frequency": {
+                "involv": 769
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "2095573",
+                    "relevant": true,
+                    "text": "LDL-cholesterol concentrations: a genome-wide association study BACKGROUND LDL cholesterol has a causal role in the development of ..."
+                  },
+                  {
+                    "doc_id": "30981192",
+                    "relevant": false,
+                    "text": "How to control residual cardiovascular risk despite statin treatment: focusing on HDL-cholesterol. Lowering low-density ..."
+                  },
+                  {
+                    "doc_id": "5612738",
+                    "relevant": false,
+                    "text": "MicroRNA-148a regulates LDL receptor and ABCA1 expression to control circulating lipoprotein levels The hepatic low-density lipoprotein ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 17,
+                "top3": [
+                  {
+                    "doc_id": "5698494",
+                    "relevant": false,
+                    "text": "The benefits of statins in people without established cardiovascular disease but with cardiovascular risk factors: meta-analysis of ..."
+                  },
+                  {
+                    "doc_id": "9814332",
+                    "relevant": false,
+                    "text": "LDL inhibits the mediation of cholesterol efflux from macrophage foam cells by apoA-I-containing lipoproteins. A putative mechanism for ..."
+                  },
+                  {
+                    "doc_id": "43629704",
+                    "relevant": false,
+                    "text": "Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia. West of Scotland Coronary Prevention Study Group. ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.315465,
+                "first_relevant_rank": 8,
+                "top3": [
+                  {
+                    "doc_id": "9814332",
+                    "relevant": false,
+                    "text": "LDL inhibits the mediation of cholesterol efflux from macrophage foam cells by apoA-I-containing lipoproteins. A putative mechanism for ..."
+                  },
+                  {
+                    "doc_id": "5698494",
+                    "relevant": false,
+                    "text": "The benefits of statins in people without established cardiovascular disease but with cardiovascular risk factors: meta-analysis of ..."
+                  },
+                  {
+                    "doc_id": "43629704",
+                    "relevant": false,
+                    "text": "Prevention of coronary heart disease with pravastatin in men with hypercholesterolemia. West of Scotland Coronary Prevention Study Group. ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "1024",
+            "query": "Recurrent mutations occur frequently within CTCF anchor sites adjacent to oncogenes.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.7,
+            "closest_relevant_document": {
+              "doc_id": "5373138",
+              "text": "3D Chromosome Regulatory Landscape of Human Pluripotent Cells. In this study, we describe the 3D chromosome regulatory landscape of human ...",
+              "matched_terms_document_frequency": {
+                "ctcf": 9,
+                "anchor": 25,
+                "frequent": 202,
+                "mutat": 437,
+                "occur": 515,
+                "site": 524,
+                "within": 620
+              },
+              "unmatched_terms_document_frequency": {
+                "adjac": 64,
+                "recurr": 95,
+                "oncogen": 115
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "5373138",
+                    "relevant": true,
+                    "text": "3D Chromosome Regulatory Landscape of Human Pluripotent Cells. In this study, we describe the 3D chromosome regulatory landscape of human ..."
+                  },
+                  {
+                    "doc_id": "24995939",
+                    "relevant": false,
+                    "text": "Specific sites in the C terminus of CTCF interact with the SA2 subunit of the cohesin complex and are required for cohesin-dependent ..."
+                  },
+                  {
+                    "doc_id": "8494570",
+                    "relevant": false,
+                    "text": "Characterization of constitutive CTCF/cohesin loci: a possible role in establishing topological domains in mammalian genomes BACKGROUND ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 41,
+                "top3": [
+                  {
+                    "doc_id": "26672703",
+                    "relevant": false,
+                    "text": "Repeat instability: mechanisms of dynamic mutations Disease-causing repeat instability is an important and unique form of mutation that is ..."
+                  },
+                  {
+                    "doc_id": "42520882",
+                    "relevant": false,
+                    "text": "Slipped (CTG)•(CAG) repeats can be correctly repaired, escape repair or undergo error-prone repair Expansion of (CTG)•(CAG) repeats, the ..."
+                  },
+                  {
+                    "doc_id": "8494570",
+                    "relevant": false,
+                    "text": "Characterization of constitutive CTCF/cohesin loci: a possible role in establishing topological domains in mammalian genomes BACKGROUND ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 11,
+                "top3": [
+                  {
+                    "doc_id": "26672703",
+                    "relevant": false,
+                    "text": "Repeat instability: mechanisms of dynamic mutations Disease-causing repeat instability is an important and unique form of mutation that is ..."
+                  },
+                  {
+                    "doc_id": "42520882",
+                    "relevant": false,
+                    "text": "Slipped (CTG)•(CAG) repeats can be correctly repaired, escape repair or undergo error-prone repair Expansion of (CTG)•(CAG) repeats, the ..."
+                  },
+                  {
+                    "doc_id": "8494570",
+                    "relevant": false,
+                    "text": "Characterization of constitutive CTCF/cohesin loci: a possible role in establishing topological domains in mammalian genomes BACKGROUND ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "1363",
+            "query": "Venules have a thinner or absent smooth layer compared to arterioles.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.5,
+            "closest_relevant_document": {
+              "doc_id": "8290953",
+              "text": "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart ...",
+              "matched_terms_document_frequency": {
+                "venul": 3,
+                "arteriol": 4,
+                "compar": 969,
+                "have": 1940
+              },
+              "unmatched_terms_document_frequency": {
+                "thinner": 1,
+                "absent": 45,
+                "layer": 57,
+                "smooth": 62
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "8290953",
+                    "relevant": true,
+                    "text": "Scaffold-based three-dimensional human fibroblast culture provides a structural matrix that supports angiogenesis in infarcted heart ..."
+                  },
+                  {
+                    "doc_id": "1122279",
+                    "relevant": false,
+                    "text": "Endothelium-mediated relaxation of porcine collateral-dependent arterioles is improved by exercise training. BACKGROUND ..."
+                  },
+                  {
+                    "doc_id": "23513718",
+                    "relevant": false,
+                    "text": "Role of soluble guanylate cyclase in dilator responses of the cerebral microcirculation. Responses of cerebral blood vessels to nitric ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": null,
+                "top3": [
+                  {
+                    "doc_id": "25175997",
+                    "relevant": false,
+                    "text": "Pulmonary vascular lesions in end-stage idiopathic pulmonary fibrosis: Histopathologic study on lung explant specimens and correlations ..."
+                  },
+                  {
+                    "doc_id": "79447",
+                    "relevant": false,
+                    "text": "Arteriolar function in visceral adipose tissue is impaired in human obesity. OBJECTIVE The purpose of this study was to characterize the ..."
+                  },
+                  {
+                    "doc_id": "496873",
+                    "relevant": false,
+                    "text": "CRITICAL REVIEW Cutaneous Vasculitis Update: Diagnostic Criteria, Vasculitis, inflammation of the vessel wall, can result in mural ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 34,
+                "top3": [
+                  {
+                    "doc_id": "25175997",
+                    "relevant": false,
+                    "text": "Pulmonary vascular lesions in end-stage idiopathic pulmonary fibrosis: Histopathologic study on lung explant specimens and correlations ..."
+                  },
+                  {
+                    "doc_id": "79447",
+                    "relevant": false,
+                    "text": "Arteriolar function in visceral adipose tissue is impaired in human obesity. OBJECTIVE The purpose of this study was to characterize the ..."
+                  },
+                  {
+                    "doc_id": "1122279",
+                    "relevant": false,
+                    "text": "Endothelium-mediated relaxation of porcine collateral-dependent arterioles is improved by exercise training. BACKGROUND ..."
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "dense_beats_bm25": {
+        "selection": "largest NDCG@10 margin, ties by lower lexical overlap, then query_id",
+        "n_eligible": 85,
+        "mean_lexical_overlap": 0.448294,
+        "cases": [
+          {
+            "query_id": "1088",
+            "query": "Silencing of Bcl2 is important for the maintenance and progression of tumors.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.333333,
+            "closest_relevant_document": {
+              "doc_id": "37549932",
+              "text": "Antiapoptotic BCL-2 is required for maintenance of a model leukemia. Resistance to apoptosis, often achieved by the overexpression of ...",
+              "matched_terms_document_frequency": {
+                "mainten": 200,
+                "tumor": 542
+              },
+              "unmatched_terms_document_frequency": {
+                "bcl2": 7,
+                "silenc": 122,
+                "progress": 446,
+                "import": 977
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 57,
+                "top3": [
+                  {
+                    "doc_id": "6923961",
+                    "relevant": false,
+                    "text": "Prostaglandin E2 promotes intestinal tumor growth via DNA methylation Although aberrant DNA methylation is considered to be one of the key ..."
+                  },
+                  {
+                    "doc_id": "5765455",
+                    "relevant": false,
+                    "text": "Reactive oxygen species, DNA damage, and error-prone repair: a model for genomic instability with progression in myeloid leukemia? ..."
+                  },
+                  {
+                    "doc_id": "11915280",
+                    "relevant": false,
+                    "text": "Suppression of intestinal neoplasia by deletion of Dnmt3b Aberrant gene silencing accompanied by DNA methylation is associated with ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "37549932",
+                    "relevant": true,
+                    "text": "Antiapoptotic BCL-2 is required for maintenance of a model leukemia. Resistance to apoptosis, often achieved by the overexpression of ..."
+                  },
+                  {
+                    "doc_id": "33638477",
+                    "relevant": false,
+                    "text": "BCL9 promotes tumor progression by conferring enhanced proliferative, metastatic, and angiogenic properties to cancer cells. Several ..."
+                  },
+                  {
+                    "doc_id": "16550075",
+                    "relevant": false,
+                    "text": "BCL-6 represses genes that function in lymphocyte differentiation, inflammation, and cell cycle control. BCL-6, a transcriptional repressor ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "37549932",
+                    "relevant": true,
+                    "text": "Antiapoptotic BCL-2 is required for maintenance of a model leukemia. Resistance to apoptosis, often achieved by the overexpression of ..."
+                  },
+                  {
+                    "doc_id": "33638477",
+                    "relevant": false,
+                    "text": "BCL9 promotes tumor progression by conferring enhanced proliferative, metastatic, and angiogenic properties to cancer cells. Several ..."
+                  },
+                  {
+                    "doc_id": "16550075",
+                    "relevant": false,
+                    "text": "BCL-6 represses genes that function in lymphocyte differentiation, inflammation, and cell cycle control. BCL-6, a transcriptional repressor ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "1200",
+            "query": "The binding orientation of the ML-SA1 activator at hTRPML2 is different from the binding orientation of the ML-SA1 activator at hTRPML1.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.444444,
+            "closest_relevant_document": {
+              "doc_id": "3441524",
+              "text": "Human TRPML1 channel structures in open and closed conformations Transient receptor potential mucolipin 1 (TRPML1) is a Ca2+-releasing ...",
+              "matched_terms_document_frequency": {
+                "bind": 626,
+                "differ": 1094,
+                "activ": 1834,
+                "from": 2552
+              },
+              "unmatched_terms_document_frequency": {
+                "htrpml1": 0,
+                "htrpml2": 0,
+                "sa1": 0,
+                "orient": 52,
+                "ml": 95
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": null,
+                "top3": [
+                  {
+                    "doc_id": "15472716",
+                    "relevant": false,
+                    "text": "Differential activation of DNA-PK based on DNA strand orientation and sequence bias DNA-PKcs and Ku are essential components of the complex ..."
+                  },
+                  {
+                    "doc_id": "4391685",
+                    "relevant": false,
+                    "text": "Experimental and theoretical study of mitotic spindle orientation The architecture and adhesiveness of a cell microenvironment is a ..."
+                  },
+                  {
+                    "doc_id": "13592721",
+                    "relevant": false,
+                    "text": "Biophysical Constraints Arising from Compositional Context in Synthetic Gene Networks. Synthetic gene expression is highly sensitive to ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "3441524",
+                    "relevant": true,
+                    "text": "Human TRPML1 channel structures in open and closed conformations Transient receptor potential mucolipin 1 (TRPML1) is a Ca2+-releasing ..."
+                  },
+                  {
+                    "doc_id": "21114100",
+                    "relevant": false,
+                    "text": "A small molecule restores function to TRPML1 mutant isoforms responsible for mucolipidosis type IV. Mucolipidosis type IV (MLIV) is an ..."
+                  },
+                  {
+                    "doc_id": "19708993",
+                    "relevant": false,
+                    "text": "Lysosomal localization of TRPML3 depends on TRPML2 and the mucolipidosis-associated protein TRPML1. Mucolipidosis type IV is an autosomal ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "3441524",
+                    "relevant": true,
+                    "text": "Human TRPML1 channel structures in open and closed conformations Transient receptor potential mucolipin 1 (TRPML1) is a Ca2+-releasing ..."
+                  },
+                  {
+                    "doc_id": "21114100",
+                    "relevant": false,
+                    "text": "A small molecule restores function to TRPML1 mutant isoforms responsible for mucolipidosis type IV. Mucolipidosis type IV (MLIV) is an ..."
+                  },
+                  {
+                    "doc_id": "19708993",
+                    "relevant": false,
+                    "text": "Lysosomal localization of TRPML3 depends on TRPML2 and the mucolipidosis-associated protein TRPML1. Mucolipidosis type IV is an autosomal ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "1368",
+            "query": "Vitamin D deficiency effects the term of delivery.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.6,
+            "closest_relevant_document": {
+              "doc_id": "2425364",
+              "text": "Association between maternal serum 25-hydroxyvitamin D level and pregnancy and neonatal outcomes: systematic review and meta-analysis of ...",
+              "matched_terms_document_frequency": {
+                "vitamin": 60,
+                "deliveri": 106,
+                "effect": 1413
+              },
+              "unmatched_terms_document_frequency": {
+                "defici": 307,
+                "term": 460
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 24,
+                "top3": [
+                  {
+                    "doc_id": "13312471",
+                    "relevant": false,
+                    "text": "Vitamin D insufficiency and the blunted PTH response in established osteoporosis: the role of magnesium deficiency Vitamin D insufficiency ..."
+                  },
+                  {
+                    "doc_id": "8856690",
+                    "relevant": false,
+                    "text": "Molecular Mechanisms of Vitamin D Action The hormonal metabolite of vitamin D, 1α,25-dihydroxyvitamin D3 (1,25D), initiates biological ..."
+                  },
+                  {
+                    "doc_id": "23267371",
+                    "relevant": false,
+                    "text": "Vitamin D: The \"sunshine\" vitamin. Vitamin D insufficiency affects almost 50% of the population worldwide. An estimated 1 billion people ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "2425364",
+                    "relevant": true,
+                    "text": "Association between maternal serum 25-hydroxyvitamin D level and pregnancy and neonatal outcomes: systematic review and meta-analysis of ..."
+                  },
+                  {
+                    "doc_id": "275294",
+                    "relevant": false,
+                    "text": "Environmental factors that influence the cutaneous production of vitamin D All vertebrates, including humans, obtain most of their daily ..."
+                  },
+                  {
+                    "doc_id": "23267371",
+                    "relevant": false,
+                    "text": "Vitamin D: The \"sunshine\" vitamin. Vitamin D insufficiency affects almost 50% of the population worldwide. An estimated 1 billion people ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "2425364",
+                    "relevant": true,
+                    "text": "Association between maternal serum 25-hydroxyvitamin D level and pregnancy and neonatal outcomes: systematic review and meta-analysis of ..."
+                  },
+                  {
+                    "doc_id": "23267371",
+                    "relevant": false,
+                    "text": "Vitamin D: The \"sunshine\" vitamin. Vitamin D insufficiency affects almost 50% of the population worldwide. An estimated 1 billion people ..."
+                  },
+                  {
+                    "doc_id": "275294",
+                    "relevant": false,
+                    "text": "Environmental factors that influence the cutaneous production of vitamin D All vertebrates, including humans, obtain most of their daily ..."
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "hybrid_beats_both": {
+        "selection": "largest NDCG@10 margin over the better of the two, then query_id",
+        "n_eligible": 16,
+        "mean_lexical_overlap": 0.487794,
+        "cases": [
+          {
+            "query_id": "1245",
+            "query": "The one-child policy has been successful in lowering population growth.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.444444,
+            "closest_relevant_document": {
+              "doc_id": "7662395",
+              "text": "Perinatal mortality in rural China: retrospective cohort study. OBJECTIVES To explore the use of local civil registration data to assess ...",
+              "matched_terms_document_frequency": {
+                "child": 50,
+                "polici": 62,
+                "lower": 449,
+                "one": 771
+              },
+              "unmatched_terms_document_frequency": {
+                "success": 177,
+                "growth": 570,
+                "popul": 635,
+                "been": 1332,
+                "has": 1404
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.30103,
+                "first_relevant_rank": 9,
+                "top3": [
+                  {
+                    "doc_id": "36124058",
+                    "relevant": false,
+                    "text": "Update on technical issues concerning complementary feeding of young children in developing countries and implications for intervention ..."
+                  },
+                  {
+                    "doc_id": "11748341",
+                    "relevant": false,
+                    "text": "Evidence-based interventions for improvement of maternal and child nutrition: what can be done and at what cost? Maternal undernutrition ..."
+                  },
+                  {
+                    "doc_id": "49429882",
+                    "relevant": false,
+                    "text": "Strategies for optimizing maternal nutrition to promote infant development BACKGROUND The growing appreciation of the multi-faceted ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.63093,
+                "first_relevant_rank": 2,
+                "top3": [
+                  {
+                    "doc_id": "1606628",
+                    "relevant": false,
+                    "text": "Estimates of global prevalence of childhood underweight in 1990 and 2015. CONTEXT One key target of the United Nations Millennium ..."
+                  },
+                  {
+                    "doc_id": "7662395",
+                    "relevant": true,
+                    "text": "Perinatal mortality in rural China: retrospective cohort study. OBJECTIVES To explore the use of local civil registration data to assess ..."
+                  },
+                  {
+                    "doc_id": "1946610",
+                    "relevant": false,
+                    "text": "Markets, voucher subsidies and free nets combine to achieve high bed net coverage in rural Tanzania BACKGROUND Tanzania has a ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "7662395",
+                    "relevant": true,
+                    "text": "Perinatal mortality in rural China: retrospective cohort study. OBJECTIVES To explore the use of local civil registration data to assess ..."
+                  },
+                  {
+                    "doc_id": "49429882",
+                    "relevant": false,
+                    "text": "Strategies for optimizing maternal nutrition to promote infant development BACKGROUND The growing appreciation of the multi-faceted ..."
+                  },
+                  {
+                    "doc_id": "39593548",
+                    "relevant": false,
+                    "text": "Reforming the health sector in developing countries: the central role of policy analysis. Policy analysis is an established discipline in ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "1319",
+            "query": "Transplanted human glial cells can differentiate within the host animal.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.555556,
+            "closest_relevant_document": {
+              "doc_id": "16284655",
+              "text": "Forebrain engraftment by human glial progenitor cells enhances synaptic plasticity and learning in adult mice. Human astrocytes are larger ...",
+              "matched_terms_document_frequency": {
+                "glial": 41,
+                "host": 226,
+                "differenti": 616,
+                "human": 1225,
+                "cell": 2530
+              },
+              "unmatched_terms_document_frequency": {
+                "transplant": 128,
+                "anim": 305,
+                "within": 620,
+                "can": 1197
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.63093,
+                "first_relevant_rank": 2,
+                "top3": [
+                  {
+                    "doc_id": "14192687",
+                    "relevant": false,
+                    "text": "Neurons derived from reprogrammed fibroblasts functionally integrate into the fetal brain and improve symptoms of rats with Parkinson's ..."
+                  },
+                  {
+                    "doc_id": "16284655",
+                    "relevant": true,
+                    "text": "Forebrain engraftment by human glial progenitor cells enhances synaptic plasticity and learning in adult mice. Human astrocytes are larger ..."
+                  },
+                  {
+                    "doc_id": "2437807",
+                    "relevant": false,
+                    "text": "In vitro differentiation of transplantable neural precursors from human embryonic stem cells The remarkable developmental potential and ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.63093,
+                "first_relevant_rank": 2,
+                "top3": [
+                  {
+                    "doc_id": "2437807",
+                    "relevant": false,
+                    "text": "In vitro differentiation of transplantable neural precursors from human embryonic stem cells The remarkable developmental potential and ..."
+                  },
+                  {
+                    "doc_id": "16284655",
+                    "relevant": true,
+                    "text": "Forebrain engraftment by human glial progenitor cells enhances synaptic plasticity and learning in adult mice. Human astrocytes are larger ..."
+                  },
+                  {
+                    "doc_id": "12742164",
+                    "relevant": false,
+                    "text": "Direct isolation of human central nervous system stem cells. Stem cells, which are clonogenic cells with self-renewal and multilineage ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "16284655",
+                    "relevant": true,
+                    "text": "Forebrain engraftment by human glial progenitor cells enhances synaptic plasticity and learning in adult mice. Human astrocytes are larger ..."
+                  },
+                  {
+                    "doc_id": "2437807",
+                    "relevant": false,
+                    "text": "In vitro differentiation of transplantable neural precursors from human embryonic stem cells The remarkable developmental potential and ..."
+                  },
+                  {
+                    "doc_id": "14192687",
+                    "relevant": false,
+                    "text": "Neurons derived from reprogrammed fibroblasts functionally integrate into the fetal brain and improve symptoms of rats with Parkinson's ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "269",
+            "query": "Cold exposure reduces BAT recruitment.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.8,
+            "closest_relevant_document": {
+              "doc_id": "970012",
+              "text": "Cold Exposure Promotes Atherosclerotic Plaque Growth and Instability via UCP1-Dependent Lipolysis Molecular mechanisms underlying the ...",
+              "matched_terms_document_frequency": {
+                "bat": 7,
+                "cold": 32,
+                "exposur": 186,
+                "reduc": 812
+              },
+              "unmatched_terms_document_frequency": {
+                "recruit": 265
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.63093,
+                "first_relevant_rank": 2,
+                "top3": [
+                  {
+                    "doc_id": "36838958",
+                    "relevant": false,
+                    "text": "Sestrin2 inhibits uncoupling protein 1 expression through suppressing reactive oxygen species. Uncoupling protein 1 (Ucp1), which is ..."
+                  },
+                  {
+                    "doc_id": "970012",
+                    "relevant": true,
+                    "text": "Cold Exposure Promotes Atherosclerotic Plaque Growth and Instability via UCP1-Dependent Lipolysis Molecular mechanisms underlying the ..."
+                  },
+                  {
+                    "doc_id": "13000926",
+                    "relevant": false,
+                    "text": "The role of free radicals in cold injuries. Cold injury is a tissue trauma produced by exposure to freezing temperatures and even brief ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.5,
+                "first_relevant_rank": 3,
+                "top3": [
+                  {
+                    "doc_id": "34121231",
+                    "relevant": false,
+                    "text": "Cold-related respiratory symptoms in the general population. INTRODUCTION Cold-related respiratory symptoms are common among northern ..."
+                  },
+                  {
+                    "doc_id": "4810810",
+                    "relevant": false,
+                    "text": "Mortality risk attributable to high and low ambient temperature: a multicountry observational study BACKGROUND Although studies have ..."
+                  },
+                  {
+                    "doc_id": "970012",
+                    "relevant": true,
+                    "text": "Cold Exposure Promotes Atherosclerotic Plaque Growth and Instability via UCP1-Dependent Lipolysis Molecular mechanisms underlying the ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "970012",
+                    "relevant": true,
+                    "text": "Cold Exposure Promotes Atherosclerotic Plaque Growth and Instability via UCP1-Dependent Lipolysis Molecular mechanisms underlying the ..."
+                  },
+                  {
+                    "doc_id": "34121231",
+                    "relevant": false,
+                    "text": "Cold-related respiratory symptoms in the general population. INTRODUCTION Cold-related respiratory symptoms are common among northern ..."
+                  },
+                  {
+                    "doc_id": "4810810",
+                    "relevant": false,
+                    "text": "Mortality risk attributable to high and low ambient temperature: a multicountry observational study BACKGROUND Although studies have ..."
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "reranker_demotes_top1": {
+        "selection": "relevant document ranked 1 by dense and RRF, largest rank after reranking, at least 11",
+        "n_relevant_top1_in_dense_and_rrf": 163,
+        "rank_after_reranking": {
+          "1": 139,
+          "2-3": 17,
+          "4-10": 5,
+          "11-50": 2
+        },
+        "n_eligible": 2,
+        "n_eligible_truncated": 0,
+        "cases": [
+          {
+            "query_id": "70",
+            "query": "Activation of PPM1D suppresses p53 function.",
+            "n_relevant": 2,
+            "lexical_overlap": 1.0,
+            "closest_relevant_document": {
+              "doc_id": "5956380",
+              "text": "Exome sequencing identifies somatic gain-of-function PPM1D mutations in brainstem gliomas Gliomas arising in the brainstem and thalamus are ...",
+              "matched_terms_document_frequency": {
+                "ppm1d": 2,
+                "p53": 92,
+                "suppress": 344,
+                "function": 1507,
+                "activ": 1834
+              },
+              "unmatched_terms_document_frequency": {}
+            },
+            "systems": {
+              "dense_bge_base": {
+                "ndcg@10": 0.877215,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "4414547",
+                    "relevant": true,
+                    "text": "Mosaic PPM1D mutations are associated with predisposition to breast and ovarian cancer Improved sequencing technologies offer unprecedented ..."
+                  },
+                  {
+                    "doc_id": "11903247",
+                    "relevant": false,
+                    "text": "Regulation of autophagy by cytoplasmic p53 Multiple cellular stressors, including activation of the tumour suppressor p53, can stimulate ..."
+                  },
+                  {
+                    "doc_id": "31624828",
+                    "relevant": false,
+                    "text": "Control of signaling-mediated clearance of apoptotic cells by the tumor suppressor p53 The inefficient clearance of dying cells can lead to ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "4414547",
+                    "relevant": true,
+                    "text": "Mosaic PPM1D mutations are associated with predisposition to breast and ovarian cancer Improved sequencing technologies offer unprecedented ..."
+                  },
+                  {
+                    "doc_id": "5956380",
+                    "relevant": true,
+                    "text": "Exome sequencing identifies somatic gain-of-function PPM1D mutations in brainstem gliomas Gliomas arising in the brainstem and thalamus are ..."
+                  },
+                  {
+                    "doc_id": "9483851",
+                    "relevant": false,
+                    "text": "Unravelling mechanisms of p53-mediated tumour suppression p53 is a crucial tumour suppressor that responds to diverse stress signals by ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base_rerank": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 23,
+                "top3": [
+                  {
+                    "doc_id": "21307488",
+                    "relevant": false,
+                    "text": "HER-2/neu induces p53 ubiquitination via Akt-mediated MDM2 phosphorylation HER-2/neu amplification or overexpression can make cancer cells ..."
+                  },
+                  {
+                    "doc_id": "6896063",
+                    "relevant": false,
+                    "text": "Senescence and aging: the critical roles of p53 p53 functions as a transcription factor involved in cell-cycle control, DNA repair, ..."
+                  },
+                  {
+                    "doc_id": "7465900",
+                    "relevant": false,
+                    "text": "Acetylation of apurinic/apyrimidinic endonuclease-1 regulates Helicobacter pylori-mediated gastric epithelial cell apoptosis. BACKGROUND & ..."
+                  }
+                ]
+              }
+            },
+            "demoted_document": {
+              "doc_id": "4414547",
+              "text": "Mosaic PPM1D mutations are associated with predisposition to breast and ovarian cancer Improved sequencing technologies offer unprecedented ...",
+              "rank_dense": 1,
+              "rank_rrf": 1,
+              "rank_reranked": 31,
+              "reranker_logit": 1.625,
+              "reranker_logit_of_new_top1": 5.660156,
+              "pair_tokens": 436,
+              "truncated": false
+            }
+          },
+          {
+            "query_id": "1279",
+            "query": "The treatment of cancer patients with co-IR blockade precipitates adverse autoimmune events.",
+            "n_relevant": 1,
+            "lexical_overlap": 0.4,
+            "closest_relevant_document": {
+              "doc_id": "11335781",
+              "text": "Is autoimmunity the Achilles' heel of cancer immunotherapy? The emergence of immuno-oncology as the first broadly successful strategy for ...",
+              "matched_terms_document_frequency": {
+                "autoimmun": 119,
+                "cancer": 816,
+                "treatment": 911,
+                "patient": 1134
+              },
+              "unmatched_terms_document_frequency": {
+                "precipit": 11,
+                "ir": 23,
+                "blockad": 71,
+                "co": 135,
+                "advers": 165,
+                "event": 396
+              }
+            },
+            "systems": {
+              "dense_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "11335781",
+                    "relevant": true,
+                    "text": "Is autoimmunity the Achilles' heel of cancer immunotherapy? The emergence of immuno-oncology as the first broadly successful strategy for ..."
+                  },
+                  {
+                    "doc_id": "21009874",
+                    "relevant": false,
+                    "text": "Overall and cancer related mortality among patients with ocular inflammation treated with immunosuppressive drugs: retrospective cohort ..."
+                  },
+                  {
+                    "doc_id": "6334188",
+                    "relevant": false,
+                    "text": "History of chronic comorbidity and risk of chemotherapy-induced febrile neutropenia in cancer patients not receiving G-CSF prophylaxis. ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "11335781",
+                    "relevant": true,
+                    "text": "Is autoimmunity the Achilles' heel of cancer immunotherapy? The emergence of immuno-oncology as the first broadly successful strategy for ..."
+                  },
+                  {
+                    "doc_id": "1454773",
+                    "relevant": false,
+                    "text": "In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates. The programmed ..."
+                  },
+                  {
+                    "doc_id": "2462673",
+                    "relevant": false,
+                    "text": "CD28 and ITK signals regulate autoreactive T cell trafficking Activation of self-reactive T cells and their trafficking to target tissues ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base_rerank": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 14,
+                "top3": [
+                  {
+                    "doc_id": "1454773",
+                    "relevant": false,
+                    "text": "In vitro characterization of the anti-PD-1 antibody nivolumab, BMS-936558, and in vivo toxicology in non-human primates. The programmed ..."
+                  },
+                  {
+                    "doc_id": "4468861",
+                    "relevant": false,
+                    "text": "Radiation and Dual Checkpoint Blockade Activates Non-Redundant Immune Mechanisms in Cancer Immune checkpoint inhibitors result in ..."
+                  },
+                  {
+                    "doc_id": "1900152",
+                    "relevant": false,
+                    "text": "Beyond melanoma: inhibiting the PD-1/PD-L1 pathway in solid tumors. Immune checkpoint inhibitors have been identified as breakthrough ..."
+                  }
+                ]
+              }
+            },
+            "demoted_document": {
+              "doc_id": "11335781",
+              "text": "Is autoimmunity the Achilles' heel of cancer immunotherapy? The emergence of immuno-oncology as the first broadly successful strategy for ...",
+              "rank_dense": 1,
+              "rank_rrf": 1,
+              "rank_reranked": 14,
+              "reranker_logit": -3.830078,
+              "reranker_logit_of_new_top1": 1.723633,
+              "pair_tokens": 256,
+              "truncated": false
+            }
+          }
+        ]
+      }
+    },
+    "fiqa/test": {
+      "bm25_beats_dense": {
+        "selection": "largest NDCG@10 margin, ties by higher lexical overlap, then query_id",
+        "n_eligible": 82,
+        "mean_lexical_overlap": 0.722479,
+        "cases": [
+          {
+            "query_id": "3357",
+            "query": "Why big clients want the contractor to be incorporated before giving them work",
+            "n_relevant": 1,
+            "lexical_overlap": 0.7,
+            "closest_relevant_document": {
+              "doc_id": "209974",
+              "text": "They believe that it reduces the risk that Revenue Canada will deem you to be an employee and make them pay a whole pile of tax, EI, CPP ...",
+              "matched_terms_document_frequency": {
+                "incorpor": 259,
+                "client": 932,
+                "befor": 4818,
+                "give": 5914,
+                "work": 9931,
+                "want": 10437,
+                "them": 10716
+              },
+              "unmatched_terms_document_frequency": {
+                "contractor": 311,
+                "big": 3108,
+                "whi": 5810
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "209974",
+                    "relevant": true,
+                    "text": "They believe that it reduces the risk that Revenue Canada will deem you to be an employee and make them pay a whole pile of tax, EI, CPP ..."
+                  },
+                  {
+                    "doc_id": "593694",
+                    "relevant": false,
+                    "text": "\"1. What forms do I need to file to receive money from Europe None. Your client can pay you via wire transfer. They need to know your name, ..."
+                  },
+                  {
+                    "doc_id": "595919",
+                    "relevant": false,
+                    "text": "Successful technology contractors* make far more than employees. The contractor market is getting oversaturated because more people want to ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 16,
+                "top3": [
+                  {
+                    "doc_id": "367216",
+                    "relevant": false,
+                    "text": "It is, even when we were bidding major projects we could pretty much guess who was going to get the contract before hand. We only put bids ..."
+                  },
+                  {
+                    "doc_id": "413879",
+                    "relevant": false,
+                    "text": "All the existing answers are right and the general theme is: contracting is a different kind of relationship. It's a business-to-business ..."
+                  },
+                  {
+                    "doc_id": "595919",
+                    "relevant": false,
+                    "text": "Successful technology contractors* make far more than employees. The contractor market is getting oversaturated because more people want to ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.386853,
+                "first_relevant_rank": 5,
+                "top3": [
+                  {
+                    "doc_id": "367216",
+                    "relevant": false,
+                    "text": "It is, even when we were bidding major projects we could pretty much guess who was going to get the contract before hand. We only put bids ..."
+                  },
+                  {
+                    "doc_id": "595919",
+                    "relevant": false,
+                    "text": "Successful technology contractors* make far more than employees. The contractor market is getting oversaturated because more people want to ..."
+                  },
+                  {
+                    "doc_id": "413879",
+                    "relevant": false,
+                    "text": "All the existing answers are right and the general theme is: contracting is a different kind of relationship. It's a business-to-business ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "6849",
+            "query": "What do the points in a stock market index epresent?",
+            "n_relevant": 1,
+            "lexical_overlap": 0.571429,
+            "closest_relevant_document": {
+              "doc_id": "44601",
+              "text": "The All Ords Index consists of the 500 largest companies by market capitalisation listed on the Australia Stock Exchange. Each stock in the ...",
+              "matched_terms_document_frequency": {
+                "index": 1742,
+                "point": 5806,
+                "stock": 6617,
+                "market": 8745
+              },
+              "unmatched_terms_document_frequency": {
+                "epres": 0,
+                "what": 15706,
+                "do": 17989
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "44601",
+                    "relevant": true,
+                    "text": "The All Ords Index consists of the 500 largest companies by market capitalisation listed on the Australia Stock Exchange. Each stock in the ..."
+                  },
+                  {
+                    "doc_id": "25817",
+                    "relevant": false,
+                    "text": "\"They do but you're missing some calculations needed to gain an understanding. Intro To Stock Index Weighting Methods notes in part: Market ..."
+                  },
+                  {
+                    "doc_id": "214522",
+                    "relevant": false,
+                    "text": "\"Because they track an index. Edited: The definition of the word in this case meaning \"\"something used or serving to point out; a sign, ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 27,
+                "top3": [
+                  {
+                    "doc_id": "89192",
+                    "relevant": false,
+                    "text": "Points are the units of measurement of the index. They're calculated based on the index formula, which in turn based on the prices of the ..."
+                  },
+                  {
+                    "doc_id": "599651",
+                    "relevant": false,
+                    "text": "Points are index based. Simple take the total value of the stocks that compose the index, and set it equal to an arbitrary number. (Say 100 ..."
+                  },
+                  {
+                    "doc_id": "49983",
+                    "relevant": false,
+                    "text": "\"What does \"\"points\"\" mean In any stock market, there are certain stocks that go up and certain stocks that go down. Hence if we want to ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.333333,
+                "first_relevant_rank": 7,
+                "top3": [
+                  {
+                    "doc_id": "49983",
+                    "relevant": false,
+                    "text": "\"What does \"\"points\"\" mean In any stock market, there are certain stocks that go up and certain stocks that go down. Hence if we want to ..."
+                  },
+                  {
+                    "doc_id": "89192",
+                    "relevant": false,
+                    "text": "Points are the units of measurement of the index. They're calculated based on the index formula, which in turn based on the prices of the ..."
+                  },
+                  {
+                    "doc_id": "599651",
+                    "relevant": false,
+                    "text": "Points are index based. Simple take the total value of the stocks that compose the index, and set it equal to an arbitrary number. (Say 100 ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "1310",
+            "query": "Is is possible to take a mortgage using Bitcoin as collateral?",
+            "n_relevant": 1,
+            "lexical_overlap": 0.5,
+            "closest_relevant_document": {
+              "doc_id": "535651",
+              "text": "This doesn't make any sense. For the people who ask you this, suggest that they borrow the money to invest with you. They can use their ...",
+              "matched_terms_document_frequency": {
+                "collater": 250,
+                "bitcoin": 344,
+                "use": 12659
+              },
+              "unmatched_terms_document_frequency": {
+                "mortgag": 2484,
+                "possibl": 3948,
+                "take": 9415
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "535651",
+                    "relevant": true,
+                    "text": "This doesn't make any sense. For the people who ask you this, suggest that they borrow the money to invest with you. They can use their ..."
+                  },
+                  {
+                    "doc_id": "155624",
+                    "relevant": false,
+                    "text": "\"That is called \"\"substitution of collateral.\"\" And yes, it can be done, but only with consent of the lender. The \"\"best case\"\" for this ..."
+                  },
+                  {
+                    "doc_id": "143728",
+                    "relevant": false,
+                    "text": "\"Not unless you have something else to put up as collateral. The bank wants a basic assurance that you're not going to immediately move the ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 22,
+                "top3": [
+                  {
+                    "doc_id": "101103",
+                    "relevant": false,
+                    "text": "\"As a legal contract, a mortgage is a form of secured debt. In the case of a mortgage, the debt is secured using the property asset as ..."
+                  },
+                  {
+                    "doc_id": "143728",
+                    "relevant": false,
+                    "text": "\"Not unless you have something else to put up as collateral. The bank wants a basic assurance that you're not going to immediately move the ..."
+                  },
+                  {
+                    "doc_id": "473641",
+                    "relevant": false,
+                    "text": "This is fraud and could lead to jail time. The vast majority of people cannot obtain such loans without collateral and one would have to ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.315465,
+                "first_relevant_rank": 8,
+                "top3": [
+                  {
+                    "doc_id": "101103",
+                    "relevant": false,
+                    "text": "\"As a legal contract, a mortgage is a form of secured debt. In the case of a mortgage, the debt is secured using the property asset as ..."
+                  },
+                  {
+                    "doc_id": "143728",
+                    "relevant": false,
+                    "text": "\"Not unless you have something else to put up as collateral. The bank wants a basic assurance that you're not going to immediately move the ..."
+                  },
+                  {
+                    "doc_id": "155624",
+                    "relevant": false,
+                    "text": "\"That is called \"\"substitution of collateral.\"\" And yes, it can be done, but only with consent of the lender. The \"\"best case\"\" for this ..."
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "dense_beats_bm25": {
+        "selection": "largest NDCG@10 margin, ties by lower lexical overlap, then query_id",
+        "n_eligible": 332,
+        "mean_lexical_overlap": 0.603006,
+        "cases": [
+          {
+            "query_id": "603",
+            "query": "Will one’s education loan application be rejected if one doesn't have a payslip providing collateral?",
+            "n_relevant": 1,
+            "lexical_overlap": 0.2,
+            "closest_relevant_document": {
+              "doc_id": "456440",
+              "text": "A bank can reject a loan if they feel you do not meet the eligibility criteria. You can talk to few banks and find out.",
+              "matched_terms_document_frequency": {
+                "reject": 202,
+                "loan": 4187
+              },
+              "unmatched_terms_document_frequency": {
+                "payslip": 7,
+                "collater": 250,
+                "applic": 867,
+                "educ": 1295,
+                "provid": 4301,
+                "doesn": 5486,
+                "one": 14483,
+                "have": 29440
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 97,
+                "top3": [
+                  {
+                    "doc_id": "64103",
+                    "relevant": false,
+                    "text": "\"I took @littleadv 's recommendation that online apps only ask for citizenship due to post-9/11 legislation. I applied to 2 banks in person ..."
+                  },
+                  {
+                    "doc_id": "310056",
+                    "relevant": false,
+                    "text": "\"The current mortgaged owner would typically not have the right to sell any portion of the house without approval from the bank. The bank ..."
+                  },
+                  {
+                    "doc_id": "67663",
+                    "relevant": false,
+                    "text": "In the U.S., most car dealers provide lease financing through one company (usually a subsidiary of the auto manufacturer). Whereas they ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "456440",
+                    "relevant": true,
+                    "text": "A bank can reject a loan if they feel you do not meet the eligibility criteria. You can talk to few banks and find out."
+                  },
+                  {
+                    "doc_id": "399013",
+                    "relevant": false,
+                    "text": "Generally, banks will report your loan to at least one (if not all three) credit bureaus - although that is not required by law. The ..."
+                  },
+                  {
+                    "doc_id": "202731",
+                    "relevant": false,
+                    "text": "I got a credit card as a student with no income, not even a part time job. They called me, I agreed to one thing and they did another and ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "456440",
+                    "relevant": true,
+                    "text": "A bank can reject a loan if they feel you do not meet the eligibility criteria. You can talk to few banks and find out."
+                  },
+                  {
+                    "doc_id": "399013",
+                    "relevant": false,
+                    "text": "Generally, banks will report your loan to at least one (if not all three) credit bureaus - although that is not required by law. The ..."
+                  },
+                  {
+                    "doc_id": "202731",
+                    "relevant": false,
+                    "text": "I got a credit card as a student with no income, not even a part time job. They called me, I agreed to one thing and they did another and ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "2076",
+            "query": "Can vet / veterinary bills be considered deductions (tax-deductible) for Income Tax purposes [Canada]?",
+            "n_relevant": 2,
+            "lexical_overlap": 0.3,
+            "closest_relevant_document": {
+              "doc_id": "278824",
+              "text": "\"In the US service animals are treated like durable medical equipment from a tax POV, and some expenses can be deducted. Likewise, expenses ...",
+              "matched_terms_document_frequency": {
+                "deduct": 1805,
+                "tax": 8192,
+                "can": 23843
+              },
+              "unmatched_terms_document_frequency": {
+                "veterinari": 2,
+                "vet": 46,
+                "canada": 616,
+                "purpos": 1421,
+                "bill": 1944,
+                "consid": 4357,
+                "incom": 5770
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": null,
+                "top3": [
+                  {
+                    "doc_id": "541809",
+                    "relevant": false,
+                    "text": "\"No, your business cannot deduct your non-business expenses. You can only deduct from your business income those reasonable expenses you ..."
+                  },
+                  {
+                    "doc_id": "212783",
+                    "relevant": false,
+                    "text": "\"Federal taxes are generally lower in Canada. Canada's top federal income tax rate is 29%; the US rate is 35% and will go to 39.6% when ..."
+                  },
+                  {
+                    "doc_id": "550345",
+                    "relevant": false,
+                    "text": "Salaries and etc are a business expense and chargeable against revenue for tax purposes. It is NOT tax deductible but it is an expense on ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "278824",
+                    "relevant": true,
+                    "text": "\"In the US service animals are treated like durable medical equipment from a tax POV, and some expenses can be deducted. Likewise, expenses ..."
+                  },
+                  {
+                    "doc_id": "184646",
+                    "relevant": true,
+                    "text": "No. Medical bills for yourself or your human companions may be: Canada Revenue Seeing-eye dogs and the like also get special treatment Nice ..."
+                  },
+                  {
+                    "doc_id": "541809",
+                    "relevant": false,
+                    "text": "\"No, your business cannot deduct your non-business expenses. You can only deduct from your business income those reasonable expenses you ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.919721,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "278824",
+                    "relevant": true,
+                    "text": "\"In the US service animals are treated like durable medical equipment from a tax POV, and some expenses can be deducted. Likewise, expenses ..."
+                  },
+                  {
+                    "doc_id": "541809",
+                    "relevant": false,
+                    "text": "\"No, your business cannot deduct your non-business expenses. You can only deduct from your business income those reasonable expenses you ..."
+                  },
+                  {
+                    "doc_id": "184646",
+                    "relevant": true,
+                    "text": "No. Medical bills for yourself or your human companions may be: Canada Revenue Seeing-eye dogs and the like also get special treatment Nice ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "6800",
+            "query": "I don't live in America. How can I buy IPO stock of newly listed companies in the United States?",
+            "n_relevant": 1,
+            "lexical_overlap": 0.307692,
+            "closest_relevant_document": {
+              "doc_id": "35191",
+              "text": "First thing to consider is that getting your hands on an IPO is very difficult unless you have some serious clout. This might help a bit in ...",
+              "matched_terms_document_frequency": {
+                "ipo": 322,
+                "stock": 6617,
+                "buy": 8326,
+                "can": 23843
+              },
+              "unmatched_terms_document_frequency": {
+                "newli": 88,
+                "america": 818,
+                "unit": 1248,
+                "list": 1941,
+                "live": 3727,
+                "state": 3945,
+                "compani": 10157,
+                "how": 10952,
+                "don": 13566
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": null,
+                "top3": [
+                  {
+                    "doc_id": "386278",
+                    "relevant": false,
+                    "text": "how do they turn shares into cash that they can then use to grow their business? Once a Company issues an IPO or Follow-On Public Offer, ..."
+                  },
+                  {
+                    "doc_id": "32589",
+                    "relevant": false,
+                    "text": "First: the question is irrelevant for purchases on exchange, mostly. Majority of sales on stock exchanges is between shareholders. If ..."
+                  },
+                  {
+                    "doc_id": "99472",
+                    "relevant": false,
+                    "text": "\"Check your broker's IPO list. Adding a new stock to a stock exchange is called \"\"Initial Public Offering\"\" (IPO), and most brokers have a ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "35191",
+                    "relevant": true,
+                    "text": "First thing to consider is that getting your hands on an IPO is very difficult unless you have some serious clout. This might help a bit in ..."
+                  },
+                  {
+                    "doc_id": "591436",
+                    "relevant": false,
+                    "text": "You can purchase stock immediately in the open market on the day of the IPO when market opens. Below link gives you more information. ..."
+                  },
+                  {
+                    "doc_id": "478736",
+                    "relevant": false,
+                    "text": "There are some brokers in the US who would be happy to open an account for non-US residents, allowing you to trade stocks at NYSE and other ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "35191",
+                    "relevant": true,
+                    "text": "First thing to consider is that getting your hands on an IPO is very difficult unless you have some serious clout. This might help a bit in ..."
+                  },
+                  {
+                    "doc_id": "591436",
+                    "relevant": false,
+                    "text": "You can purchase stock immediately in the open market on the day of the IPO when market opens. Below link gives you more information. ..."
+                  },
+                  {
+                    "doc_id": "478736",
+                    "relevant": false,
+                    "text": "There are some brokers in the US who would be happy to open an account for non-US residents, allowing you to trade stocks at NYSE and other ..."
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "hybrid_beats_both": {
+        "selection": "largest NDCG@10 margin over the better of the two, then query_id",
+        "n_eligible": 75,
+        "mean_lexical_overlap": 0.659075,
+        "cases": [
+          {
+            "query_id": "5155",
+            "query": "For insurance, why should you refuse $4,000/year for only 10 years and prefer $500/year indefinitely?",
+            "n_relevant": 1,
+            "lexical_overlap": 0.416667,
+            "closest_relevant_document": {
+              "doc_id": "462892",
+              "text": "The breakeven amount isn't at 8 years. You calculated how many years of paying $500 it would take to break even with one year of paying ...",
+              "matched_terms_document_frequency": {
+                "indefinit": 94,
+                "500": 1506,
+                "10": 4615,
+                "year": 12207,
+                "you": 37943
+              },
+              "unmatched_terms_document_frequency": {
+                "refus": 451,
+                "prefer": 1220,
+                "insur": 2404,
+                "000": 2650,
+                "whi": 5810,
+                "should": 8982,
+                "onli": 10810
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.63093,
+                "first_relevant_rank": 2,
+                "top3": [
+                  {
+                    "doc_id": "259777",
+                    "relevant": false,
+                    "text": "\"Indefinitely is easy to answer. Assume that the average house currently costs four times the average salary, and that house prices rise 1% ..."
+                  },
+                  {
+                    "doc_id": "462892",
+                    "relevant": true,
+                    "text": "The breakeven amount isn't at 8 years. You calculated how many years of paying $500 it would take to break even with one year of paying ..."
+                  },
+                  {
+                    "doc_id": "272590",
+                    "relevant": false,
+                    "text": "I need to see the policy you are referring to give a more accurate answer. However what could be happening, it’s again the way these ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.63093,
+                "first_relevant_rank": 2,
+                "top3": [
+                  {
+                    "doc_id": "76523",
+                    "relevant": false,
+                    "text": "I think you are addressing it the wrong way around. Insurance - in its basic idea - is supposed to protect you from exceptional and ..."
+                  },
+                  {
+                    "doc_id": "462892",
+                    "relevant": true,
+                    "text": "The breakeven amount isn't at 8 years. You calculated how many years of paying $500 it would take to break even with one year of paying ..."
+                  },
+                  {
+                    "doc_id": "301604",
+                    "relevant": false,
+                    "text": "It is not likely the YA would die in 10 years. Hence the investment the parents make in policy premiums would lose all of its money. ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "462892",
+                    "relevant": true,
+                    "text": "The breakeven amount isn't at 8 years. You calculated how many years of paying $500 it would take to break even with one year of paying ..."
+                  },
+                  {
+                    "doc_id": "76523",
+                    "relevant": false,
+                    "text": "I think you are addressing it the wrong way around. Insurance - in its basic idea - is supposed to protect you from exceptional and ..."
+                  },
+                  {
+                    "doc_id": "301604",
+                    "relevant": false,
+                    "text": "It is not likely the YA would die in 10 years. Hence the investment the parents make in policy premiums would lose all of its money. ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "9644",
+            "query": "If early exercise is a bad idea, why American option is more expensive than European [duplicate]",
+            "n_relevant": 1,
+            "lexical_overlap": 0.5,
+            "closest_relevant_document": {
+              "doc_id": "194605",
+              "text": "There are a few situations in which it may be advantageous to exercise early. Wikipedia actually has a good explanation: Option Style, ...",
+              "matched_terms_document_frequency": {
+                "exercis": 490,
+                "earli": 1241,
+                "american": 1443,
+                "option": 3981,
+                "than": 13504,
+                "more": 17526
+              },
+              "unmatched_terms_document_frequency": {
+                "duplic": 82,
+                "european": 410,
+                "bad": 3050,
+                "idea": 3182,
+                "expens": 4199,
+                "whi": 5810
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.333333,
+                "first_relevant_rank": 7,
+                "top3": [
+                  {
+                    "doc_id": "358520",
+                    "relevant": false,
+                    "text": "Really all you need to know is that American style can be exercised at any point, European options cannot be exercised early. Read on if ..."
+                  },
+                  {
+                    "doc_id": "333408",
+                    "relevant": false,
+                    "text": "Owners of American-style options may exercise at any time before the option expires, while owners of European-style options may exercise ..."
+                  },
+                  {
+                    "doc_id": "278373",
+                    "relevant": false,
+                    "text": "\"According to the book of Hull, american and european calls on non-dividend paying stocks should have the same value. American puts, ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.63093,
+                "first_relevant_rank": 2,
+                "top3": [
+                  {
+                    "doc_id": "529958",
+                    "relevant": false,
+                    "text": "\"Black-Scholes is \"\"close enough\"\" for American options since there aren't usually reasons to exercise early, so the ability to do so ..."
+                  },
+                  {
+                    "doc_id": "194605",
+                    "relevant": true,
+                    "text": "There are a few situations in which it may be advantageous to exercise early. Wikipedia actually has a good explanation: Option Style, ..."
+                  },
+                  {
+                    "doc_id": "358520",
+                    "relevant": false,
+                    "text": "Really all you need to know is that American style can be exercised at any point, European options cannot be exercised early. Read on if ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 1.0,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "194605",
+                    "relevant": true,
+                    "text": "There are a few situations in which it may be advantageous to exercise early. Wikipedia actually has a good explanation: Option Style, ..."
+                  },
+                  {
+                    "doc_id": "358520",
+                    "relevant": false,
+                    "text": "Really all you need to know is that American style can be exercised at any point, European options cannot be exercised early. Read on if ..."
+                  },
+                  {
+                    "doc_id": "529958",
+                    "relevant": false,
+                    "text": "\"Black-Scholes is \"\"close enough\"\" for American options since there aren't usually reasons to exercise early, so the ability to do so ..."
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "query_id": "5150",
+            "query": "What credit card information are offline US merchants allowed to collect for purposes other than the transaction?",
+            "n_relevant": 1,
+            "lexical_overlap": 0.615385,
+            "closest_relevant_document": {
+              "doc_id": "229937",
+              "text": "\"Zip code, as well as billing address, is used in conjunction with the Address Verification Service (AVS). AVS is a web (or phone) service ...",
+              "matched_terms_document_frequency": {
+                "merchant": 342,
+                "collect": 1175,
+                "purpos": 1421,
+                "inform": 2938,
+                "card": 2997,
+                "credit": 4687,
+                "than": 13504,
+                "what": 15706
+              },
+              "unmatched_terms_document_frequency": {
+                "offlin": 41,
+                "transact": 2124,
+                "allow": 3513,
+                "us": 6354,
+                "other": 13317
+              }
+            },
+            "systems": {
+              "bm25": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 35,
+                "top3": [
+                  {
+                    "doc_id": "493638",
+                    "relevant": false,
+                    "text": "I think the question relates to the discussion here: http://clarkhoward.com/liveweb/shownotes/2010/10/05/19449/ It was always the case that ..."
+                  },
+                  {
+                    "doc_id": "236194",
+                    "relevant": false,
+                    "text": "EMV cards use an offline transaction counter to increase security. This counter is maintained inside the card and incremented every time a ..."
+                  },
+                  {
+                    "doc_id": "461201",
+                    "relevant": false,
+                    "text": "\"Wait a minute, this is a huge clickbait statistic. From the article: &gt; Total overdraft fees totaled $33.3 billion in 2016, just shy of ..."
+                  }
+                ]
+              },
+              "dense_bge_base": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 13,
+                "top3": [
+                  {
+                    "doc_id": "48404",
+                    "relevant": false,
+                    "text": "It depends on the seller. If the seller wants, they can collect the information from you and send it to the payment gateway. In that case, ..."
+                  },
+                  {
+                    "doc_id": "350237",
+                    "relevant": false,
+                    "text": "Some businesses verify the shipping address with the credit card company, and refuse to ship to an alternate address without additional, ..."
+                  },
+                  {
+                    "doc_id": "492578",
+                    "relevant": false,
+                    "text": "So, my questions: Are payment cards provide sufficient security now? Yes. If so, how is that achieved? Depending on your country's laws, of ..."
+                  }
+                ]
+              },
+              "hybrid_linear_bge_base": {
+                "ndcg@10": 0.30103,
+                "first_relevant_rank": 9,
+                "top3": [
+                  {
+                    "doc_id": "48404",
+                    "relevant": false,
+                    "text": "It depends on the seller. If the seller wants, they can collect the information from you and send it to the payment gateway. In that case, ..."
+                  },
+                  {
+                    "doc_id": "350237",
+                    "relevant": false,
+                    "text": "Some businesses verify the shipping address with the credit card company, and refuse to ship to an alternate address without additional, ..."
+                  },
+                  {
+                    "doc_id": "492578",
+                    "relevant": false,
+                    "text": "So, my questions: Are payment cards provide sufficient security now? Yes. If so, how is that achieved? Depending on your country's laws, of ..."
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "reranker_demotes_top1": {
+        "selection": "relevant document ranked 1 by dense and RRF, largest rank after reranking, at least 11",
+        "n_relevant_top1_in_dense_and_rrf": 165,
+        "rank_after_reranking": {
+          "1": 127,
+          "2-3": 31,
+          "4-10": 5,
+          "11-50": 2
+        },
+        "n_eligible": 2,
+        "n_eligible_truncated": 1,
+        "cases": [
+          {
+            "query_id": "2264",
+            "query": "Personal Tax Return software for Linux?",
+            "n_relevant": 2,
+            "lexical_overlap": 0.4,
+            "closest_relevant_document": {
+              "doc_id": "534454",
+              "text": "TurboTax online works via Firefox (i.e. it is a cloud-based service.) I don't think any downloaded software is available directly for Linux.",
+              "matched_terms_document_frequency": {
+                "linux": 36,
+                "softwar": 841
+              },
+              "unmatched_terms_document_frequency": {
+                "return": 4413,
+                "person": 5910,
+                "tax": 8192
+              }
+            },
+            "systems": {
+              "dense_bge_base": {
+                "ndcg@10": 0.877215,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "534454",
+                    "relevant": true,
+                    "text": "TurboTax online works via Firefox (i.e. it is a cloud-based service.) I don't think any downloaded software is available directly for Linux."
+                  },
+                  {
+                    "doc_id": "419245",
+                    "relevant": false,
+                    "text": "Best Linux software is PostBooks. It is full double entry, but there is definitely a learning curve. For platform-agnostic, my favorite is ..."
+                  },
+                  {
+                    "doc_id": "528589",
+                    "relevant": false,
+                    "text": "Take a look at http://en.wikipedia.org/wiki/Comparison_of_accounting_software, in particular the rows with a market focus of 'personal'. ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base": {
+                "ndcg@10": 0.613147,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "534454",
+                    "relevant": true,
+                    "text": "TurboTax online works via Firefox (i.e. it is a cloud-based service.) I don't think any downloaded software is available directly for Linux."
+                  },
+                  {
+                    "doc_id": "419245",
+                    "relevant": false,
+                    "text": "Best Linux software is PostBooks. It is full double entry, but there is definitely a learning curve. For platform-agnostic, my favorite is ..."
+                  },
+                  {
+                    "doc_id": "12987",
+                    "relevant": false,
+                    "text": "Unfortunately, if your taxes are too complicated for the 1040EZ form, then your tax situation is effectively unique and you need to try ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base_rerank": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 15,
+                "top3": [
+                  {
+                    "doc_id": "244104",
+                    "relevant": false,
+                    "text": "If you've been using TurboTax, let me suggest a compromise: Let TTax fill out the forms, but then print them out and go through it again by ..."
+                  },
+                  {
+                    "doc_id": "419245",
+                    "relevant": false,
+                    "text": "Best Linux software is PostBooks. It is full double entry, but there is definitely a learning curve. For platform-agnostic, my favorite is ..."
+                  },
+                  {
+                    "doc_id": "398805",
+                    "relevant": false,
+                    "text": "\"Does her dad still have the records from those tax years? If so, I would suggest using those as a basis and if they're complete, just ..."
+                  }
+                ]
+              }
+            },
+            "demoted_document": {
+              "doc_id": "534454",
+              "text": "TurboTax online works via Firefox (i.e. it is a cloud-based service.) I don't think any downloaded software is available directly for Linux.",
+              "rank_dense": 1,
+              "rank_rrf": 1,
+              "rank_reranked": 15,
+              "reranker_logit": -6.167969,
+              "reranker_logit_of_new_top1": -2.330078,
+              "pair_tokens": 47,
+              "truncated": false
+            }
+          },
+          {
+            "query_id": "11039",
+            "query": "Pay off credit card debt or earn employer 401(k) match?",
+            "n_relevant": 8,
+            "lexical_overlap": 0.777778,
+            "closest_relevant_document": {
+              "doc_id": "91183",
+              "text": "\"There is a very simple calculation that will answer the question: Is the expected ROI of the 401K including the match greater than the ...",
+              "matched_terms_document_frequency": {
+                "match": 1186,
+                "card": 2997,
+                "earn": 3072,
+                "debt": 3504,
+                "credit": 4687,
+                "off": 6077,
+                "pay": 12647
+              },
+              "unmatched_terms_document_frequency": {
+                "401": 611,
+                "employ": 2552
+              }
+            },
+            "systems": {
+              "dense_bge_base": {
+                "ndcg@10": 0.379414,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "91183",
+                    "relevant": true,
+                    "text": "\"There is a very simple calculation that will answer the question: Is the expected ROI of the 401K including the match greater than the ..."
+                  },
+                  {
+                    "doc_id": "508534",
+                    "relevant": false,
+                    "text": "John's answer is great, the question, however, is complex enough that one can write a book on the topic. So, I'll take the liberty to add ..."
+                  },
+                  {
+                    "doc_id": "353625",
+                    "relevant": true,
+                    "text": "\"For easy math, say you are in the 25% tax bracket. A thousand deposited dollars is $750 out of your pocket, but $2000 after the match. ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base": {
+                "ndcg@10": 0.252943,
+                "first_relevant_rank": 1,
+                "top3": [
+                  {
+                    "doc_id": "91183",
+                    "relevant": true,
+                    "text": "\"There is a very simple calculation that will answer the question: Is the expected ROI of the 401K including the match greater than the ..."
+                  },
+                  {
+                    "doc_id": "5203",
+                    "relevant": false,
+                    "text": "I have credit card debt of about $5000 That's the answer right there. You told us the 401(b) has no match. The next highest priority would ..."
+                  },
+                  {
+                    "doc_id": "508534",
+                    "relevant": false,
+                    "text": "John's answer is great, the question, however, is complex enough that one can write a book on the topic. So, I'll take the liberty to add ..."
+                  }
+                ]
+              },
+              "hybrid_rrf_bge_base_rerank": {
+                "ndcg@10": 0.0,
+                "first_relevant_rank": 14,
+                "top3": [
+                  {
+                    "doc_id": "552383",
+                    "relevant": false,
+                    "text": "\"Aside from employer 401(k) matches (which may double your money immediately), paying off debts is almost always the best place to start. ..."
+                  },
+                  {
+                    "doc_id": "105557",
+                    "relevant": false,
+                    "text": "Great questions -- the fact that you're thinking about it is what's most important. I think a priority should be maximizing any employer ..."
+                  },
+                  {
+                    "doc_id": "287876",
+                    "relevant": false,
+                    "text": "If your employer is matching 50 cents on the dollar then your 401(k) is a better place to put your money than paying off credit cards This. ..."
+                  }
+                ]
+              }
+            },
+            "demoted_document": {
+              "doc_id": "91183",
+              "text": "\"There is a very simple calculation that will answer the question: Is the expected ROI of the 401K including the match greater than the ...",
+              "rank_dense": 1,
+              "rank_rrf": 1,
+              "rank_reranked": 14,
+              "reranker_logit": 2.267578,
+              "reranker_logit_of_new_top1": 5.847656,
+              "pair_tokens": 708,
+              "truncated": true
+            }
+          }
+        ]
+      }
+    }
+  }
+}

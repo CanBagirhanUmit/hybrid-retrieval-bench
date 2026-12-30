@@ -2,7 +2,12 @@ import numpy as np
 import pytest
 from scipy import stats
 
-from retrieval_bench.eval.significance import paired_bootstrap_test
+from retrieval_bench.eval.significance import (
+    bootstrap_mean_ci,
+    compare_system_pairs,
+    holm_bonferroni,
+    paired_bootstrap_test,
+)
 
 
 def as_scores(values):
@@ -84,3 +89,91 @@ def test_floating_point_noise_counts_as_a_tie():
 def test_invalid_input(a, b):
     with pytest.raises(ValueError):
         paired_bootstrap_test(a, b)
+
+
+def test_mean_ci_brackets_the_mean(baseline):
+    low, high = bootstrap_mean_ci(as_scores(baseline))
+    assert low < baseline.mean() < high
+    assert bootstrap_mean_ci(as_scores(np.full(20, 0.4))) == pytest.approx((0.4, 0.4))
+    with pytest.raises(ValueError):
+        bootstrap_mean_ci({})
+
+
+@pytest.mark.parametrize(
+    ("raw", "adjusted"),
+    [
+        # 4 * 0.005, 3 * 0.01, 2 * 0.03, and 1 * 0.04 raised to the previous 0.06.
+        ([0.01, 0.04, 0.03, 0.005], [0.03, 0.06, 0.06, 0.02]),
+        # 3 * 0.01, and 2 * 0.02 = 0.04 also covers 1 * 0.03.
+        ([0.01, 0.02, 0.03], [0.03, 0.04, 0.04]),
+        ([0.02, 0.02, 0.02], [0.06, 0.06, 0.06]),  # ties share one value
+        ([0.5, 0.6, 0.9], [1.0, 1.0, 1.0]),  # capped at 1
+        ([0.03], [0.03]),
+        ([0.0, 1.0], [0.0, 1.0]),
+        ([], []),
+    ],
+)
+def test_holm_bonferroni(raw, adjusted):
+    assert holm_bonferroni(raw) == pytest.approx(adjusted)
+
+
+def test_holm_bonferroni_properties():
+    raw = np.random.default_rng(5).uniform(0, 0.2, size=30)
+    adjusted = np.array(holm_bonferroni(raw))
+    assert (np.diff(adjusted[np.argsort(raw)]) >= 0).all()
+    assert (adjusted >= raw).all()
+    assert (adjusted <= np.minimum(raw * len(raw), 1.0) + 1e-12).all()  # never above Bonferroni
+    order = np.random.default_rng(6).permutation(len(raw))
+    assert holm_bonferroni(raw[order]) == pytest.approx(adjusted[order])
+
+
+@pytest.mark.parametrize("bad", [-0.1, 1.1, float("nan")])
+def test_holm_bonferroni_rejects_invalid_p_values(bad):
+    with pytest.raises(ValueError):
+        holm_bonferroni([0.1, bad])
+
+
+@pytest.fixture
+def per_query(baseline):
+    noise = np.random.default_rng(7).normal(0, 0.1, size=200)
+    systems = {"base": baseline, "same": baseline, "better": baseline + 0.1 + noise}
+    return {
+        name: {f"q{i}": {"ndcg@10": float(v), "mrr@10": 0.5} for i, v in enumerate(values)}
+        for name, values in systems.items()
+    }
+
+
+def test_compare_system_pairs(per_query, baseline):
+    pairs = [("better", "base"), ("same", "base"), ("same", "better")]
+    better, same, worse = compare_system_pairs(per_query, pairs, n_resamples=500, seed=1)
+    better_scores = {q: v["ndcg@10"] for q, v in per_query["better"].items()}
+    expected = paired_bootstrap_test(as_scores(baseline), better_scores, n_resamples=500, seed=1)
+    assert (better.system, better.baseline, better.metric) == ("better", "base", "ndcg@10")
+    assert better.result == expected  # positive deltas favour the first system of the pair
+    assert better.result.mean_delta > 0 > worse.result.mean_delta
+    assert (same.result.wins, same.result.ties, same.result.losses) == (0, 200, 0)
+    assert [c.p_adj for c in (better, same, worse)] == holm_bonferroni(
+        [c.result.p_value for c in (better, same, worse)]
+    )
+    assert better.p_adj == pytest.approx(3 * 2 / 501)
+
+
+def test_compare_system_pairs_uses_the_requested_metric(per_query):
+    (comparison,) = compare_system_pairs(per_query, [("better", "base")], metric="mrr@10")
+    assert comparison.result.mean_delta == 0.0
+    assert comparison.p_adj == 1.0
+    assert compare_system_pairs(per_query, []) == []
+
+
+@pytest.mark.parametrize(
+    ("pairs", "error"),
+    [
+        ([("better", "missing")], KeyError),
+        ([("base", "base")], ValueError),
+        ([("better", "base"), ("better", "base")], ValueError),
+        ([("better", "base"), ("base", "better")], ValueError),
+    ],
+)
+def test_compare_system_pairs_invalid_pairs(per_query, pairs, error):
+    with pytest.raises(error):
+        compare_system_pairs(per_query, pairs)

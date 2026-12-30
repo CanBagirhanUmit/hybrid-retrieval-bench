@@ -29,6 +29,10 @@ neural = [
     "transformers>=5.0,<6",
     "safetensors>=0.4.3",
 ]
+# Figures of scripts/analyze_results.py. The library and its tests do not need it.
+analysis = [
+    "matplotlib>=3.9,<4",
+]
 dev = [
     "pytest>=8,<10",
     "ruff>=0.17,<0.18",

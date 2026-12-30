@@ -1,0 +1,212 @@
+{
+  "tuned_on": "fiqa/validation",
+  "n_queries": 500,
+  "metric": "ndcg@10",
+  "best_alpha": 0.8,
+  "sweep": [
+    {
+      "alpha": 0.0,
+      "ndcg@10": 0.259208,
+      "mrr@10": 0.316196,
+      "recall@10": 0.314346,
+      "recall@50": 0.470879
+    },
+    {
+      "alpha": 0.05,
+      "ndcg@10": 0.272168,
+      "mrr@10": 0.332118,
+      "recall@10": 0.326669,
+      "recall@50": 0.481798
+    },
+    {
+      "alpha": 0.1,
+      "ndcg@10": 0.286009,
+      "mrr@10": 0.34769,
+      "recall@10": 0.338791,
+      "recall@50": 0.498437
+    },
+    {
+      "alpha": 0.15,
+      "ndcg@10": 0.295758,
+      "mrr@10": 0.359883,
+      "recall@10": 0.347624,
+      "recall@50": 0.539304
+    },
+    {
+      "alpha": 0.2,
+      "ndcg@10": 0.309415,
+      "mrr@10": 0.373861,
+      "recall@10": 0.367888,
+      "recall@50": 0.560212
+    },
+    {
+      "alpha": 0.25,
+      "ndcg@10": 0.320478,
+      "mrr@10": 0.386795,
+      "recall@10": 0.377822,
+      "recall@50": 0.59698
+    },
+    {
+      "alpha": 0.3,
+      "ndcg@10": 0.330452,
+      "mrr@10": 0.39807,
+      "recall@10": 0.38915,
+      "recall@50": 0.606001
+    },
+    {
+      "alpha": 0.35,
+      "ndcg@10": 0.351455,
+      "mrr@10": 0.418591,
+      "recall@10": 0.418172,
+      "recall@50": 0.616798
+    },
+    {
+      "alpha": 0.4,
+      "ndcg@10": 0.371048,
+      "mrr@10": 0.437781,
+      "recall@10": 0.442861,
+      "recall@50": 0.63283
+    },
+    {
+      "alpha": 0.45,
+      "ndcg@10": 0.384024,
+      "mrr@10": 0.449786,
+      "recall@10": 0.456404,
+      "recall@50": 0.64738
+    },
+    {
+      "alpha": 0.5,
+      "ndcg@10": 0.399079,
+      "mrr@10": 0.466599,
+      "recall@10": 0.474901,
+      "recall@50": 0.659666
+    },
+    {
+      "alpha": 0.55,
+      "ndcg@10": 0.409839,
+      "mrr@10": 0.473812,
+      "recall@10": 0.488539,
+      "recall@50": 0.666249
+    },
+    {
+      "alpha": 0.6,
+      "ndcg@10": 0.420581,
+      "mrr@10": 0.487406,
+      "recall@10": 0.500537,
+      "recall@50": 0.673935
+    },
+    {
+      "alpha": 0.65,
+      "ndcg@10": 0.423557,
+      "mrr@10": 0.490912,
+      "recall@10": 0.504957,
+      "recall@50": 0.679874
+    },
+    {
+      "alpha": 0.7,
+      "ndcg@10": 0.426298,
+      "mrr@10": 0.493469,
+      "recall@10": 0.50887,
+      "recall@50": 0.679763
+    },
+    {
+      "alpha": 0.75,
+      "ndcg@10": 0.42791,
+      "mrr@10": 0.495855,
+      "recall@10": 0.509892,
+      "recall@50": 0.682237
+    },
+    {
+      "alpha": 0.8,
+      "ndcg@10": 0.428819,
+      "mrr@10": 0.495777,
+      "recall@10": 0.512524,
+      "recall@50": 0.681043
+    },
+    {
+      "alpha": 0.85,
+      "ndcg@10": 0.428307,
+      "mrr@10": 0.496894,
+      "recall@10": 0.509191,
+      "recall@50": 0.679447
+    },
+    {
+      "alpha": 0.9,
+      "ndcg@10": 0.428194,
+      "mrr@10": 0.496317,
+      "recall@10": 0.507393,
+      "recall@50": 0.679134
+    },
+    {
+      "alpha": 0.95,
+      "ndcg@10": 0.426159,
+      "mrr@10": 0.49543,
+      "recall@10": 0.504543,
+      "recall@50": 0.674932
+    },
+    {
+      "alpha": 1.0,
+      "ndcg@10": 0.422354,
+      "mrr@10": 0.494186,
+      "recall@10": 0.498776,
+      "recall@50": 0.675032
+    }
+  ],
+  "plateau": {
+    "alpha_min": 0.7,
+    "alpha_max": 0.95,
+    "ndcg@10_min": 0.426159,
+    "ndcg@10_max": 0.428819,
+    "ndcg@10_range": 0.002659
+  },
+  "evaluation_at_best_alpha": {
+    "scifact/test": {
+      "transfer": "out-of-domain",
+      "ndcg@10": {
+        "bm25": 0.6863,
+        "dense_bge_base": 0.740391,
+        "hybrid_rrf_bge_base": 0.729298,
+        "hybrid_linear_bge_base": 0.756481
+      },
+      "linear_minus_dense": {
+        "mean_delta": 0.01609,
+        "ci95": [
+          0.004473,
+          0.028291
+        ]
+      }
+    },
+    "fiqa/validation": {
+      "transfer": "tuning split, optimistic",
+      "ndcg@10": {
+        "bm25": 0.259208,
+        "dense_bge_base": 0.422354,
+        "hybrid_rrf_bge_base": 0.369985,
+        "hybrid_linear_bge_base": 0.428819
+      },
+      "linear_minus_dense": {
+        "mean_delta": 0.006465,
+        "ci95": [
+          -0.000644,
+          0.013887
+        ]
+      }
+    },
+    "fiqa/test": {
+      "transfer": "in-domain held-out",
+      "ndcg@10": {
+        "bm25": 0.25139,
+        "dense_bge_base": 0.406231,
+        "hybrid_rrf_bge_base": 0.368106,
+        "hybrid_linear_bge_base": 0.416852
+      },
+      "linear_minus_dense": {
+        "mean_delta": 0.01062,
+        "ci95": [
+          0.005046,
+          0.016382
+        ]
+      }
+    }
+  }
+}

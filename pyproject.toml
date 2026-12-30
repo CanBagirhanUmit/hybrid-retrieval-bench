@@ -9,7 +9,6 @@ description = "Reproducible benchmark of BM25, dense, hybrid and reranked retrie
 requires-python = ">=3.11"
 dependencies = [
     "numpy>=2.0,<3",
-    "scipy>=1.13,<2",
     "pandas>=2.2,<4",
     "pyarrow>=17",
     "pydantic>=2.7,<3",
@@ -29,7 +28,7 @@ neural = [
     "transformers>=5.0,<6",
     "safetensors>=0.4.3",
 ]
-# Figures of scripts/analyze_results.py. The library and its tests do not need it.
+# Figures of scripts/analyze_results.py. The library does not need it.
 analysis = [
     "matplotlib>=3.9,<4",
 ]
@@ -42,6 +41,7 @@ dev = [
     "httpx>=0.27,<1",  # used by the FastAPI test client
     "pytest>=8,<10",
     "ruff>=0.17,<0.18",
+    "scipy>=1.15,<2",  # cross-checks the bootstrap in the tests; 1.15 added its rng argument
 ]
 
 [tool.setuptools.packages.find]
@@ -49,6 +49,7 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["scripts"]
 addopts = "--strict-markers --strict-config"
 
 [tool.ruff]

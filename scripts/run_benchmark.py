@@ -2,12 +2,10 @@
 
 import argparse
 import json
-import platform
 import sys
 from collections.abc import Mapping
 from dataclasses import asdict, dataclass
 from functools import partial
-from importlib.metadata import version
 from pathlib import Path
 from typing import Any
 
@@ -41,12 +39,11 @@ from retrieval_bench.retrievers.torch_utils import (
     resolve_device,
     synchronize,
 )
+from retrieval_bench.run_files import MIB, run_hardware, run_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "artifacts" / "runs"
 SWEEP_FILE = "hybrid_linear_sweep.json"
-PACKAGES = ("bm25s", "numpy", "PyStemmer", "torch", "transformers", "tokenizers")
-MIB = 2**20
 
 
 @dataclass(frozen=True)
@@ -230,15 +227,13 @@ def run_system(
     index_peak = max(getattr(part, "build_peak_vram_bytes", None) or 0 for part in parts.values())
     build_seconds = [part.build_seconds for part in parts.values()]
     index_time = None if None in build_seconds else sum(build_seconds)
-    hardware = {
-        "device": device.type if uses_gpu else "cpu",
-        "gpu": torch.cuda.get_device_name(device) if uses_gpu else None,
-        "peak_vram_mb": max(index_peak, query_peak) / MIB,
-        "index_peak_vram_mb": index_peak / MIB,
-        "query_peak_vram_mb": query_peak / MIB,
-        # Measured when each index was built, which may have been in an earlier run.
-        "index_time_sec": index_time,
-    }
+    hardware = run_hardware(
+        index_time_sec=index_time,
+        device=device.type if uses_gpu else "cpu",
+        gpu=torch.cuda.get_device_name(device) if uses_gpu else None,
+        index_peak_bytes=index_peak,
+        query_peak_bytes=query_peak,
+    )
     if isinstance(searcher, RerankingRetriever):
         stages = np.array(searcher.stage_seconds[-latency.n_queries :])
         hardware |= percentiles_ms(stages[:, 0], "stage1") | percentiles_ms(stages[:, 1], "stage2")
@@ -259,19 +254,15 @@ def run_system(
         },
         "hardware": hardware,
     }
-    provenance = {
-        "bm25": config.bm25.model_dump() if system.lexical else None,
-        "dense": config.dense[system.dense].model_dump() if system.dense else None,
-        "fusion": dict(fusion_info) if system.fusion else None,
-        "reranker": config.reranker.model_dump() if system.rerank else None,
-        "source": config.datasets[corpus.dataset.name].model_dump(),
-        "corpus_sha256": corpus.fingerprint,
-        "python": platform.python_version(),
-        "platform": platform.platform(),
-        "processor": platform.processor(),
-        "packages": {p: version(p) for p in PACKAGES},
-        "cuda": torch.version.cuda if uses_gpu else None,
-    }
+    provenance = run_provenance(
+        source=config.datasets[corpus.dataset.name],
+        corpus_sha256=corpus.fingerprint,
+        bm25=config.bm25 if system.lexical else None,
+        dense=config.dense[system.dense] if system.dense else None,
+        fusion=fusion_info if system.fusion else None,
+        reranker=config.reranker if system.rerank else None,
+        cuda=torch.version.cuda if uses_gpu else None,
+    )
     path = RUNS / corpus.dataset.name / split / f"{name}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     output = {

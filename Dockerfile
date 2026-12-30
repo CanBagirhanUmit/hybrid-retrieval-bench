@@ -14,14 +14,16 @@ WORKDIR /app
 
 COPY pyproject.toml ./
 COPY src/ src/
-# The cache mount keeps downloaded wheels between builds and out of the image.
+# The cache mount keeps downloaded wheels between builds and out of the image. pip builds the
+# project in /app/build, which is not needed once it is installed.
 RUN --mount=type=cache,target=/root/.cache/pip \
     if [ "$INSTALL_NEURAL" = "1" ]; then \
         pip install "torch>=2.6,<3" --index-url https://download.pytorch.org/whl/cpu \
         && pip install ".[api,neural]"; \
     else \
         pip install ".[api]"; \
-    fi
+    fi \
+    && rm -rf build
 
 COPY configs/ configs/
 COPY reports/data/ reports/data/

@@ -7,7 +7,8 @@ services:
         INSTALL_NEURAL: ${INSTALL_NEURAL:-0}
     image: hybrid-retrieval-bench:latest
     ports:
-      - "8000:8000"
+      # Reachable from this machine only.
+      - "127.0.0.1:8000:8000"
     environment:
       # auto serves the mounted dataset, or the built-in demo corpus if there is none.
       RETRIEVAL_MODE: ${RETRIEVAL_MODE:-auto}

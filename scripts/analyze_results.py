@@ -50,10 +50,10 @@ from retrieval_bench.eval.slices import (
     word_count,
 )
 from retrieval_bench.retrievers.base import corpus_fingerprint
+from retrieval_bench.run_files import MIB, provenance_mismatches, run_hardware
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "artifacts" / "runs"
-MIB = 2**20
 
 METRIC = "ndcg@10"
 SPLITS = (("scifact", "test"), ("fiqa", "validation"), ("fiqa", "test"))
@@ -156,8 +156,14 @@ def load_split(
             "dense": config.dense[spec.dense].model_dump() if spec.dense else None,
             "reranker": config.reranker.model_dump() if spec.rerank else None,
         }
-        if stale := [key for key, value in expected.items() if provenance[key] != value]:
+        if stale := provenance_mismatches(provenance, expected):
             raise ValueError(f"{path} does not match the current data or config: {stale}")
+        summary = content["summary"]
+        if "hardware" not in summary:
+            # Older BM25 runs did not record it. Those always ran on the CPU.
+            if spec.dense or spec.rerank:
+                raise ValueError(f"{path} has no hardware record; run the benchmark again")
+            summary["hardware"] = run_hardware(index_time_sec=summary["index"]["build_seconds"])
         run = {q: [doc_id for doc_id, _ in r] for q, r in content["run"].items()}
         result = evaluate_run(run, dataset.qrels_dict(split), config.evaluation.k_values)
         for metric, value in result.aggregate.items():

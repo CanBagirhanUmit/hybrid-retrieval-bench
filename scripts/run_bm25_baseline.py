@@ -2,11 +2,8 @@
 
 import argparse
 import json
-import platform
 import sys
-import time
 from dataclasses import asdict
-from importlib.metadata import version
 from pathlib import Path
 
 from retrieval_bench.config import load_config
@@ -15,6 +12,7 @@ from retrieval_bench.data.validation import validate_dataset
 from retrieval_bench.eval.metrics import evaluate_run
 from retrieval_bench.retrievers.base import benchmark_latency
 from retrieval_bench.retrievers.bm25 import BM25Retriever, corpus_fingerprint
+from retrieval_bench.run_files import MIB, run_hardware, run_provenance
 
 ROOT = Path(__file__).resolve().parents[1]
 HEADLINE_METRICS = ("ndcg@10", "mrr@10", "recall@10", "recall@50")
@@ -50,12 +48,10 @@ def main() -> int:
     index_dir = ROOT / "artifacts" / "indexes" / args.dataset / system
     doc_ids, texts = dataset.doc_ids(), dataset.doc_texts()
     fingerprint = corpus_fingerprint(doc_ids, texts)
-    build_seconds = None
-    if args.rebuild or not BM25Retriever.is_current(index_dir, bm25_config, fingerprint):
+    must_build = args.rebuild or not BM25Retriever.is_current(index_dir, bm25_config, fingerprint)
+    if must_build:
         retriever = BM25Retriever(bm25_config)
-        start = time.perf_counter()
         retriever.index(doc_ids, texts)
-        build_seconds = time.perf_counter() - start
         retriever.save(index_dir)
     retriever = BM25Retriever.load(index_dir)
 
@@ -80,18 +76,12 @@ def main() -> int:
             "index": {
                 "ram_bytes": ram_bytes,
                 "disk_bytes": disk_bytes,
-                "build_seconds": build_seconds,  # null when a saved index was reused
+                # null when a saved index was reused
+                "build_seconds": retriever.build_seconds if must_build else None,
             },
+            "hardware": run_hardware(index_time_sec=retriever.build_seconds),
         },
-        "provenance": {
-            "bm25": bm25_config.model_dump(),
-            "source": source.model_dump(),
-            "corpus_sha256": fingerprint,
-            "python": platform.python_version(),
-            "platform": platform.platform(),
-            "processor": platform.processor(),
-            "packages": {p: version(p) for p in ("bm25s", "numpy", "PyStemmer")},
-        },
+        "provenance": run_provenance(source=source, corpus_sha256=fingerprint, bm25=bm25_config),
         "per_query": result.per_query,
         "run": run,
     }
@@ -103,7 +93,7 @@ def main() -> int:
     for name in HEADLINE_METRICS:
         print(f"  {name:<10} {result.aggregate[name]:.4f}")
     print(f"  latency    p50 {latency.p50_ms:.2f} ms, p95 {latency.p95_ms:.2f} ms (k={depth})")
-    print(f"  index      RAM {ram_bytes / 2**20:.1f} MiB, disk {disk_bytes / 2**20:.1f} MiB")
+    print(f"  index      RAM {ram_bytes / MIB:.1f} MiB, disk {disk_bytes / MIB:.1f} MiB")
     print(f"  written to {output_path.relative_to(ROOT)}")
     return 0
 
